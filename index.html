@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Focus_CodeCraze</title>
+  <meta name="description" content="A beautiful iOS-style Pomodoro Timer with customizable themes, sounds, and productivity tracking">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUG9tb2Rvcm8gRm9jdXMiLCJzaG9ydF9uYW1lIjoiUG9tb2Rvcm8iLCJzdGFydF91cmwiOiIvIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2ZmZmZmZiIsInRoZW1lX2NvbG9yIjoiI2ZmNjM0NyIsImljb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3BuZztiYXNlNjQsIiwic2l6ZXMiOiI1MTJ4NTEyIiwidHlwZSI6ImltYWdlL3BuZyJ9XX0=">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23ff6347' stroke='%23ffffff' stroke-width='5'/%3E%3Cpath d='M50 25 L50 50 L70 60' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" type="image/svg+xml">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+  
+  <style id="app-style">
+    :root {
+      /* Light Theme (Default) */
+      --bg-primary: #f5f7fa;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f1f5f9;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --accent-primary: #ff6347;
+      --accent-secondary: #3b82f6;
+      --card-bg: rgba(255, 255, 255, 0.7);
+      --card-border: rgba(255, 255, 255, 0.2);
+      --card-shadow: rgba(0, 0, 0, 0.05);
+      --btn-primary: #ff6347;
+      --btn-secondary: #e2e8f0;
+      --gradient-start: #ffa07a;
+      --gradient-end: #ff6347;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #1a202c;
+      --bg-secondary: #2d3748;
+      --bg-tertiary: #4a5568;
+      --text-primary: #f7fafc;
+      --text-secondary: #cbd5e0;
+      --accent-primary: #ff6347;
+      --accent-secondary: #38b2ac;
+      --card-bg: rgba(45, 55, 72, 0.7);
+      --card-border: rgba(45, 55, 72, 0.2);
+      --card-shadow: rgba(0, 0, 0, 0.15);
+      --btn-primary: #ff6347;
+      --btn-secondary: #4a5568;
+      --gradient-start: #1a202c;
+      --gradient-end: #2d3748;
+    }
+
+    [data-theme="forest"] {
+      --bg-primary: #1e3a2f;
+      --bg-secondary: #2f5c45;
+      --bg-tertiary: #3d725a;
+      --text-primary: #f0fff4;
+      --text-secondary: #c6f6d5;
+      --accent-primary: #68d391;
+      --accent-secondary: #4fd1c5;
+      --card-bg: rgba(47, 92, 69, 0.7);
+      --card-border: rgba(47, 92, 69, 0.2);
+      --card-shadow: rgba(0, 0, 0, 0.15);
+      --btn-primary: #68d391;
+      --btn-secondary: #3d725a;
+      --gradient-start: #1e3a2f;
+      --gradient-end: #2f5c45;
+    }
+
+    [data-theme="pink"] {
+      --bg-primary: #fff0f7;
+      --bg-secondary: #ffd6e9;
+      --bg-tertiary: #ffb8dc;
+      --text-primary: #702459;
+      --text-secondary: #b83280;
+      --accent-primary: #f687b3;
+      --accent-secondary: #d53f8c;
+      --card-bg: rgba(255, 214, 233, 0.7);
+      --card-border: rgba(255, 214, 233, 0.2);
+      --card-shadow: rgba(0, 0, 0, 0.05);
+      --btn-primary: #f687b3;
+      --btn-secondary: #ffd6e9;
+      --gradient-start: #fff0f7;
+      --gradient-end: #ffd6e9;
+    }
+
+    [data-theme="neon"] {
+      --bg-primary: #0a0a1b;
+      --bg-secondary: #13132d;
+      --bg-tertiary: #1d1d42;
+      --text-primary: #ffffff;
+      --text-secondary: #a5b4fc;
+      --accent-primary: #00ff99;
+      --accent-secondary: #00ccff;
+      --card-bg: rgba(19, 19, 45, 0.7);
+      --card-border: rgba(19, 19, 45, 0.2);
+      --card-shadow: rgba(0, 255, 153, 0.15);
+      --btn-primary: #00ff99;
+      --btn-secondary: #1d1d42;
+      --gradient-start: #0a0a1b;
+      --gradient-end: #13132d;
+    }
+
+    [data-theme="minimal"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-tertiary: #e9ecef;
+      --text-primary: #212529;
+      --text-secondary: #6c757d;
+      --accent-primary: #343a40;
+      --accent-secondary: #495057;
+      --card-bg: rgba(248, 249, 250, 0.7);
+      --card-border: rgba(248, 249, 250, 0.2);
+      --card-shadow: rgba(0, 0, 0, 0.05);
+      --btn-primary: #343a40;
+      --btn-secondary: #e9ecef;
+      --gradient-start: #ffffff;
+      --gradient-end: #f8f9fa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      transition: all 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* Header styles */
+    .header {
+      padding: 1.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .logo i {
+      color: var(--accent-primary);
+    }
+
+    .welcome-message {
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    .daily-quote {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Glass card styles */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 10px 25px var(--card-shadow);
+      border: 1px solid var(--card-border);
+      transition: all 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px var(--card-shadow);
+    }
+
+    /* Timer styles */
+    .timer-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 2rem 0;
+    }
+
+    .timer-svg-container {
+      position: relative;
+      width: 300px;
+      height: 300px;
+    }
+
+    .timer-display {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .timer-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Timer controls */
+    .timer-modes {
+      display: flex;
+      justify-content: center;
+      margin: 1.5rem 0;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      background-color: var(--btn-secondary);
+      color: var(--text-secondary);
+      border: none;
+      border-radius: 2rem;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background-color: var(--btn-primary);
+      color: white;
+    }
+
+    .mode-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .mode-btn.add-custom {
+      background-color: var(--bg-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .timer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .action-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background-color: var(--btn-secondary);
+      color: var(--text-primary);
+    }
+
+    .action-btn.primary {
+      background-color: var(--btn-primary);
+      color: white;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .action-btn:active {
+      transform: translateY(-1px);
+    }
+
+    /* Settings section */
+    .settings-section {
+      margin-top: 3rem;
+    }
+
+    .settings-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--bg-tertiary);
+      margin-bottom: 1.5rem;
+    }
+
+    .settings-tab {
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .settings-tab.active {
+      color: var(--accent-primary);
+      border-bottom: 2px solid var(--accent-primary);
+    }
+
+    .settings-content {
+      padding: 1rem 0;
+    }
+
+    .settings-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .settings-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .toggle-label {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--bg-tertiary);
+      border-radius: 34px;
+      transition: .4s;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      border-radius: 50%;
+      transition: .4s;
+    }
+
+    input:checked + .toggle-slider {
+      background-color: var(--accent-primary);
+    }
+
+    input:checked + .toggle-slider:before {
+      transform: translateX(24px);
+    }
+
+    /* Sound options */
+    .sound-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sound-option {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--bg-tertiary);
+      border-radius: 2rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sound-option.active {
+      background-color: var(--accent-primary);
+      color: white;
+      border-color: var(--accent-primary);
+    }
+
+    /* Volume slider */
+    .volume-slider {
+      width: 100%;
+      height: 8px;
+      -webkit-appearance: none;
+      border-radius: 5px;
+      background: var(--bg-tertiary);
+      outline: none;
+      margin: 1rem 0;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    /* Theme switcher */
+    .theme-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .theme-option {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .theme-option.light {
+      background: linear-gradient(to bottom right, #f5f7fa, #c3cfe2);
+    }
+
+    .theme-option.dark {
+      background: linear-gradient(to bottom right, #2d3748, #1a202c);
+    }
+
+    .theme-option.forest {
+      background: linear-gradient(to bottom right, #2f5c45, #1e3a2f);
+    }
+
+    .theme-option.pink {
+      background: linear-gradient(to bottom right, #ffd6e9, #fff0f7);
+    }
+
+    .theme-option.neon {
+      background: linear-gradient(to bottom right, #00ff99, #00ccff);
+    }
+
+    .theme-option.minimal {
+      background: linear-gradient(to bottom right, #ffffff, #f8f9fa);
+      border: 1px solid #e9ecef;
+    }
+
+    .theme-option.active::after {
+      content: "✓";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 1.25rem;
+      text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .theme-option.minimal.active::after {
+      color: #212529;
+      text-shadow: none;
+    }
+
+    /* Stats section */
+    .stats-section {
+      margin-top: 3rem;
+    }
+
+    .stats-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .session-badge {
+      background-color: var(--accent-primary);
+      color: white;
+      border-radius: 2rem;
+      padding: 0.5rem 1.25rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 200px;
+      margin-top: 1rem;
+    }
+
+    /* Custom modal */
+    .custom-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      width: 90%;
+      max-width: 500px;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--card-border);
+      animation: modalFade 0.3s ease;
+    }
+
+    @keyframes modalFade {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--bg-tertiary);
+    }
+
+    .modal-title {
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .close-modal {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .modal-body {
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--bg-tertiary);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--bg-tertiary);
+      border-radius: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(255, 99, 71, 0.2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: white;
+    }
+
+    .btn-secondary {
+      background-color: var(--btn-secondary);
+      color: var(--text-secondary);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Responsive styles */
+    @media screen and (max-width: 768px) {
+      .timer-svg-container {
+        width: 250px;
+        height: 250px;
+      }
+
+      .timer-display {
+        font-size: 3rem;
+      }
+      
+      .glass-card {
+        padding: 1.5rem;
+      }
+      
+      .timer-actions {
+        gap: 0.75rem;
+      }
+      
+      .action-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.1rem;
+      }
+    }
+
+    @media screen and (max-width: 576px) {
+      .timer-svg-container {
+        width: 200px;
+        height: 200px;
+      }
+
+      .timer-display {
+        font-size: 2.5rem;
+      }
+      
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .welcome-message {
+        font-size: 1.1rem;
+      }
+      
+      .daily-quote {
+        font-size: 0.85rem;
+      }
+      
+      .action-btn {
+        width: 45px;
+        height: 45px;
+      }
+      
+      .settings-tabs {
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+
+    /* Animations */
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .emoji-reaction {
+      position: absolute;
+      animation: floatingEmoji 3s ease-out forwards;
+      font-size: 2rem;
+      opacity: 0;
+      z-index: 10;
+    }
+
+    @keyframes floatingEmoji {
+      0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-bg"></div>
+  
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-stopwatch"></i>
+        <span>Pomodoro Focus</span>
+      </div>
+      <div class="theme-switcher">
+        <i class="fas fa-palette" id="theme-toggle-btn"></i>
+      </div>
+    </header>
+
+    <div class="welcome-message">Welcome, User!</div>
+    <div class="daily-quote">"Focus on being productive instead of busy." - Tim Ferriss</div>
+    
+    <div class="glass-card">
+      <div class="timer-container">
+        <div class="timer-svg-container">
+          <svg width="100%" height="100%" viewBox="0 0 100 100">
+            <!-- Background circle -->
+            <circle cx="50" cy="50" r="45" fill="none" stroke="var(--bg-tertiary)" stroke-width="5" />
+            <!-- Progress circle -->
+            <circle
+              id="timer-progress"
+              cx="50"
+              cy="50"
+              r="45"
+              fill="none"
+              stroke="var(--accent-primary)"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-dasharray="283"
+              stroke-dashoffset="0"
+              transform="rotate(-90, 50, 50)"
+            />
+          </svg>
+          <div class="timer-display">
+            <div class="timer-label" id="timer-mode-label">POMODORO</div>
+            <div id="time-display">25:00</div>
+          </div>
+        </div>
+        
+        <div class="timer-modes">
+          <button class="mode-btn active" data-mode="pomodoro" data-time="25">Pomodoro</button>
+          <button class="mode-btn" data-mode="short-break" data-time="5">Short Break</button>
+          <button class="mode-btn" data-mode="long-break" data-time="15">Long Break</button>
+          <button class="mode-btn add-custom" id="add-custom-btn">
+            <i class="fas fa-plus"></i>
+            <span>Custom</span>
+          </button>
+        </div>
+        
+        <div class="timer-actions">
+          <button class="action-btn" id="reset-btn">
+            <i class="fas fa-undo-alt"></i>
+          </button>
+          <button class="action-btn primary" id="start-btn">
+            <i class="fas fa-play"></i>
+          </button>
+          <button class="action-btn" id="pause-btn" style="display: none;">
+            <i class="fas fa-pause"></i>
+          </button>
+        </div>
+        
+        <div class="toggle-container">
+          <span class="toggle-label">Auto-switch between work and break</span>
+          <label class="toggle">
+            <input type="checkbox" id="auto-switch-toggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    
+    <div class="settings-section glass-card">
+      <div class="settings-tabs">
+        <div class="settings-tab active" data-tab="sounds">Sound & Music</div>
+        <div class="settings-tab" data-tab="theme">Appearance</div>
+        <div class="settings-tab" data-tab="profile">Profile</div>
+      </div>
+      
+      <div class="settings-content" id="sounds-tab">
+        <div class="settings-group">
+          <div class="settings-title">Sound Alerts</div>
+          <div class="sound-options">
+            <div class="sound-option active" data-sound="bell">Bell</div>
+            <div class="sound-option" data-sound="digital">Digital</div>
+            <div class="sound-option" data-sound="chime">Chime</div>
+            <div class="sound-option" data-sound="bird">Bird</div>
+            <div class="sound-option" data-sound="water">Water</div>
+          </div>
+          <div class="toggle-container">
+            <span class="toggle-label">Mute Sound Alerts</span>
+            <label class="toggle">
+              <input type="checkbox" id="mute-toggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="settings-group">
+          <div class="settings-title">Background Music</div>
+          <div class="sound-options">
+            <div class="sound-option" data-music="lofi">Lo-Fi</div>
+            <div class="sound-option" data-music="rain">Rain</div>
+            <div class="sound-option" data-music="nature">Nature</div>
+          </div>
+          <div class="toggle-container">
+            <span class="toggle-label">Enable Background Music</span>
+            <label class="toggle">
+              <input type="checkbox" id="music-toggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div>
+            <span>Volume</span>
+            <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="50">
+          </div>
+        </div>
+      </div>
+      
+      <div class="settings-content" id="theme-tab" style="display: none;">
+        <div class="settings-group">
+          <div class="settings-title">Themes</div>
+          <div class="theme-options">
+            <div class="theme-option light active" data-theme="light" title="Light"></div>
+            <div class="theme-option dark" data-theme="dark" title="Dark"></div>
+            <div class="theme-option forest" data-theme="forest" title="Forest"></div>
+            <div class="theme-option pink" data-theme="pink" title="Pink"></div>
+            <div class="theme-option neon" data-theme="neon" title="Neon"></div>
+            <div class="theme-option minimal" data-theme="minimal" title="Minimal"></div>
+          </div>
+        </div>
+        
+        <div class="settings-group">
+          <div class="toggle-container">
+            <span class="toggle-label">Enable Emoji Mode</span>
+            <label class="toggle">
+              <input type="checkbox" id="emoji-toggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+      
+      <div class="settings-content" id="profile-tab" style="display: none;">
+        <div class="settings-group">
+          <div class="settings-title">Your Name</div>
+          <div class="form-group">
+            <input type="text" class="form-control" id="user-name" placeholder="Enter your name">
+          </div>
+          <button class="btn btn-primary" id="save-name-btn">Save Name</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="stats-section glass-card">
+      <div class="stats-header">
+        <h3>Your Progress</h3>
+        <div class="session-badge">
+          <i class="fas fa-fire"></i>
+          <span id="session-count">0 Sessions Today</span>
+        </div>
+      </div>
+      
+      <div class="chart-container">
+        <canvas id="productivity-chart"></canvas>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Custom Modal Template -->
+  <div class="custom-modal" id="custom-timer-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Create Custom Timer</div>
+        <button class="close-modal" id="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="custom-timer-name">Timer Name</label>
+          <input type="text" class="form-control" id="custom-timer-name" placeholder="E.g., Reading Timer">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="custom-timer-minutes">Minutes</label>
+          <input type="number" class="form-control" id="custom-timer-minutes" min="1" max="60" value="30">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancel-custom-timer">Cancel</button>
+        <button class="btn btn-primary btn-icon" id="save-custom-timer">
+          <i class="fas fa-save"></i>
+          <span>Save Timer</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- JavaScript Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+  
+  <script id="app-script">
+    // Initialize notification system
+    const notyf = new Notyf({
+      duration: 3000,
+      position: { x: 'right', y: 'top' },
+      types: [
+        {
+          type: 'success',
+          background: 'var(--accent-primary)',
+          icon: {
+            className: 'fas fa-check-circle',
+            tagName: 'i'
+          }
+        },
+        {
+          type: 'warning',
+          background: '#FFA500',
+          icon: {
+            className: 'fas fa-exclamation-circle',
+            tagName: 'i'
+          }
+        }
+      ]
+    });
+
+    // DOM Elements
+    const timeDisplay = document.getElementById('time-display');
+    const timerModeLabel = document.getElementById('timer-mode-label');
+    const startBtn = document.getElementById('start-btn');
+    const pauseBtn = document.getElementById('pause-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const timerProgress = document.getElementById('timer-progress');
+    const sessionCountEl = document.getElementById('session-count');
+    const addCustomBtn = document.getElementById('add-custom-btn');
+    const customTimerModal = document.getElementById('custom-timer-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const cancelCustomTimer = document.getElementById('cancel-custom-timer');
+    const saveCustomTimer = document.getElementById('save-custom-timer');
+    const userNameInput = document.getElementById('user-name');
+    const saveNameBtn = document.getElementById('save-name-btn');
+    const welcomeMessage = document.querySelector('.welcome-message');
+    const dailyQuote = document.querySelector('.daily-quote');
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const autoSwitchToggle = document.getElementById('auto-switch-toggle');
+    const emojiToggle = document.getElementById('emoji-toggle');
+    const muteToggle = document.getElementById('mute-toggle');
+    const musicToggle = document.getElementById('music-toggle');
+    const volumeSlider = document.getElementById('volume-slider');
+    const timerModesContainer = document.querySelector('.timer-modes');
+    const soundOptions = document.querySelectorAll('.sound-option[data-sound]');
+    const musicOptions = document.querySelectorAll('.sound-option[data-music]');
+    const themeOptions = document.querySelectorAll('.theme-option');
+    const settingsTabs = document.querySelectorAll('.settings-tab');
+    const settingsContents = document.querySelectorAll('.settings-content');
+
+    // Timer state
+    let timerState = {
+      currentMode: 'pomodoro',
+      time: 25 * 60, // 25 minutes in seconds
+      isRunning: false,
+      timerId: null,
+      pomodoroCount: 0,
+      totalSeconds: 25 * 60,
+      autoSwitch: false
+    };
+
+    // User preferences
+    let userPreferences = {
+      name: 'User',
+      theme: 'light',
+      sound: 'bell',
+      music: 'lofi',
+      isMuted: false,
+      musicEnabled: false,
+      volume: 50,
+      emojiMode: false,
+      customTimers: []
+    };
+
+    // Quotes for motivation
+    const quotes = [
+      '"Focus on being productive instead of busy." - Tim Ferriss',
+      '"The key is not to prioritize what\'s on your schedule, but to schedule your priorities." - Stephen Covey',
+      '"It\'s not always that we need to do more but rather that we need to focus on less." - Nathan W. Morris',
+      '"Time is what we want most, but what we use worst." - William Penn',
+      '"Until we can manage time, we can manage nothing else." - Peter Drucker',
+      '"The way to get started is to quit talking and begin doing." - Walt Disney',
+      '"Your time is limited, so don\'t waste it living someone else\'s life." - Steve Jobs',
+      '"Don\'t count the days. Make the days count." - Muhammad Ali',
+      '"The only way to do great work is to love what you do." - Steve Jobs',
+      '"The best time to plant a tree was 20 years ago. The second best time is now." - Chinese Proverb'
+    ];
+
+    // Emoji arrays for emoji mode
+    const workEmojis = ['💪', '⚡', '🔥', '✨', '🚀', '📚', '💻', '🎯'];
+    const breakEmojis = ['🌿', '☕', '😌', '🧘', '🌈', '🎉', '🥳', '🍕'];
+
+    // Initialize the app
+    function initApp() {
+      loadUserPreferences();
+      updateTimerDisplay();
+      setActiveTimerMode('pomodoro');
+      setupChart();
+      setupEventListeners();
+      showRandomQuote();
+      updateCircleProgress(1);
+      renderCustomTimers();
+      updateSessionCount();
+      updateDocumentTitle();
+    }
+
+    // Set up all event listeners
+    function setupEventListeners() {
+      // Timer control buttons
+      startBtn.addEventListener('click', startTimer);
+      pauseBtn.addEventListener('click', pauseTimer);
+      resetBtn.addEventListener('click', resetTimer);
+      
+      // Mode buttons
+      document.querySelectorAll('.mode-btn:not(.add-custom)').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          const minutes = parseInt(btn.dataset.time);
+          setTimerMode(mode, minutes * 60);
+          setActiveTimerMode(mode);
+        });
+      });
+      
+      // Custom timer modal
+      addCustomBtn.addEventListener('click', openCustomTimerModal);
+      closeModalBtn.addEventListener('click', closeCustomTimerModal);
+      cancelCustomTimer.addEventListener('click', closeCustomTimerModal);
+      saveCustomTimer.addEventListener('click', saveCustomTimerSettings);
+      
+      // Settings tabs
+      settingsTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const tabId = tab.dataset.tab;
+          setActiveSettingsTab(tabId);
+        });
+      });
+      
+      // Theme options
+      themeOptions.forEach(option => {
+        option.addEventListener('click', () => {
+          const theme = option.dataset.theme;
+          setTheme(theme);
+          userPreferences.theme = theme;
+          saveUserPreferences();
+          updateActiveTheme();
+        });
+      });
+      
+      // Sound options
+      soundOptions.forEach(option => {
+        option.addEventListener('click', () => {
+          const sound = option.dataset.sound;
+          userPreferences.sound = sound;
+          saveUserPreferences();
+          updateActiveSoundOption();
+        });
+      });
+      
+      // Music options
+      musicOptions.forEach(option => {
+        option.addEventListener('click', () => {
+          const music = option.dataset.music;
+          userPreferences.music = music;
+          saveUserPreferences();
+          updateActiveMusicOption();
+        });
+      });
+      
+      // Toggle switches
+      autoSwitchToggle.addEventListener('change', () => {
+        timerState.autoSwitch = autoSwitchToggle.checked;
+      });
+      
+      emojiToggle.addEventListener('change', () => {
+        userPreferences.emojiMode = emojiToggle.checked;
+        saveUserPreferences();
+      });
+      
+      muteToggle.addEventListener('change', () => {
+        userPreferences.isMuted = muteToggle.checked;
+        saveUserPreferences();
+      });
+      
+      musicToggle.addEventListener('change', () => {
+        userPreferences.musicEnabled = musicToggle.checked;
+        saveUserPreferences();
+        
+        if (userPreferences.musicEnabled) {
+          // Would play music here in a real implementation
+          notyf.success('Background music enabled');
+        } else {
+          // Would pause music here in a real implementation
+          notyf.success('Background music disabled');
+        }
+      });
+      
+      // Volume slider
+      volumeSlider.addEventListener('input', () => {
+        userPreferences.volume = volumeSlider.value;
+        saveUserPreferences();
+      });
+      
+      // User name
+      saveNameBtn.addEventListener('click', () => {
+        const name = userNameInput.value.trim();
+        if (name) {
+          userPreferences.name = name;
+          saveUserPreferences();
+          welcomeMessage.textContent = `Welcome, ${name}!`;
+          notyf.success('Name saved successfully!');
+        } else {
+          notyf.warning('Please enter a valid name');
+        }
+      });
+    }
+
+    // Timer functions
+    function startTimer() {
+      if (timerState.isRunning) return;
+      
+      timerState.isRunning = true;
+      startBtn.style.display = 'none';
+      pauseBtn.style.display = 'inline-flex';
+      
+      timerState.timerId = setInterval(() => {
+        timerState.time--;
+        
+        updateTimerDisplay();
+        updateCircleProgress(timerState.time / timerState.totalSeconds);
+        updateDocumentTitle();
+        
+        if (timerState.time <= 0) {
+          completeTimer();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (!timerState.isRunning) return;
+      
+      timerState.isRunning = false;
+      clearInterval(timerState.timerId);
+      startBtn.style.display = 'inline-flex';
+      pauseBtn.style.display = 'none';
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerState.time = timerState.totalSeconds;
+      updateTimerDisplay();
+      updateCircleProgress(1);
+      updateDocumentTitle();
+    }
+
+    function completeTimer() {
+      pauseTimer();
+      
+      if (!userPreferences.isMuted) {
+        playSound(`${userPreferences.sound}-sound`);
+      }
+      
+      if (timerState.currentMode === 'pomodoro') {
+        timerState.pomodoroCount++;
+        updateSessionCount();
+        saveUserPreferences();
+        
+        if (timerState.pomodoroCount % 4 === 0) {
+          triggerConfetti();
+        }
+        
+        if (userPreferences.emojiMode) {
+          showEmojiReaction(workEmojis);
+        }
+        
+        if (timerState.autoSwitch) {
+          if (timerState.pomodoroCount % 4 === 0) {
+            setTimerMode('long-break', 15 * 60);
+            setActiveTimerMode('long-break');
+          } else {
+            setTimerMode('short-break', 5 * 60);
+            setActiveTimerMode('short-break');
+          }
+          startTimer();
+        }
+      } else {
+        if (userPreferences.emojiMode) {
+          showEmojiReaction(breakEmojis);
+        }
+        
+        if (timerState.autoSwitch) {
+          setTimerMode('pomodoro', 25 * 60);
+          setActiveTimerMode('pomodoro');
+          startTimer();
+        }
+      }
+      
+      updateChart();
+    }
+
+    // Helper functions
+    function setTimerMode(mode, timeInSeconds) {
+      pauseTimer();
+      timerState.currentMode = mode;
+      timerState.time = timeInSeconds;
+      timerState.totalSeconds = timeInSeconds;
+      
+      updateTimerDisplay();
+      updateCircleProgress(1);
+      
+      // Update timer mode label
+      let modeLabelText = mode.toUpperCase();
+      if (mode !== 'pomodoro' && mode !== 'short-break' && mode !== 'long-break') {
+        modeLabelText = 'CUSTOM';
+      }
+      timerModeLabel.textContent = modeLabelText;
+    }
+
+    function setActiveTimerMode(mode) {
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.mode === mode) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timerState.time / 60);
+      const seconds = timerState.time % 60;
+      
+      const formattedMinutes = String(minutes).padStart(2, '0');
+      const formattedSeconds = String(seconds).padStart(2, '0');
+      
+      timeDisplay.textContent = `${formattedMinutes}:${formattedSeconds}`;
+    }
+
+    function updateCircleProgress(ratio) {
+      // SVG circle circumference = 2 * PI * r = 2 * 3.14159 * 45 ≈ 283
+      const circumference = 2 * Math.PI * 45;
+      const offset = circumference * (1 - ratio);
+      
+      timerProgress.style.strokeDasharray = circumference;
+      timerProgress.style.strokeDashoffset = offset;
+    }
+
+    function updateDocumentTitle() {
+      let emoji = '⏱️';
+      if (timerState.currentMode === 'pomodoro') emoji = '🔴';
+      else if (timerState.currentMode === 'short-break') emoji = '🟢';
+      else if (timerState.currentMode === 'long-break') emoji = '🔵';
+      
+      const minutes = Math.floor(timerState.time / 60);
+      const seconds = timerState.time % 60;
+      
+      const timeStr = `${minutes}:${String(seconds).padStart(2, '0')}`;
+      
+      const mode = timerState.currentMode === 'pomodoro' ? 'Focus' : 'Break';
+      
+      document.title = `${emoji} ${mode} | ${timeStr}`;
+    }
+
+    // Custom timer modal functions
+    function openCustomTimerModal() {
+      customTimerModal.style.display = 'flex';
+    }
+
+    function closeCustomTimerModal() {
+      customTimerModal.style.display = 'none';
+    }
+
+    function saveCustomTimerSettings() {
+      const name = document.getElementById('custom-timer-name').value.trim();
+      const minutes = parseInt(document.getElementById('custom-timer-minutes').value);
+      
+      if (!name) {
+        notyf.warning('Please enter a timer name');
+        return;
+      }
+      
+      if (isNaN(minutes) || minutes < 1 || minutes > 60) {
+        notyf.warning('Please enter a valid time between 1-60 minutes');
+        return;
+      }
+      
+      const newCustomTimer = {
+        id: Date.now().toString(),
+        name: name,
+        minutes: minutes
+      };
+      
+      userPreferences.customTimers.push(newCustomTimer);
+      saveUserPreferences();
+      renderCustomTimers();
+      closeCustomTimerModal();
+      
+      // Clear the form
+      document.getElementById('custom-timer-name').value = '';
+      document.getElementById('custom-timer-minutes').value = '30';
+      
+      notyf.success('Custom timer added successfully!');
+    }
+
+    function renderCustomTimers() {
+      // Remove existing custom timers
+      const existingCustomTimers = document.querySelectorAll('.mode-btn.custom-timer');
+      existingCustomTimers.forEach(btn => btn.remove());
+      
+      // Add custom timers before the "Add Custom" button
+      userPreferences.customTimers.forEach(timer => {
+        const customBtn = document.createElement('button');
+        customBtn.classList.add('mode-btn', 'custom-timer');
+        customBtn.dataset.mode = `custom-${timer.id}`;
+        customBtn.dataset.time = timer.minutes.toString();
+        customBtn.textContent = timer.name;
+        
+        customBtn.addEventListener('click', () => {
+          setTimerMode(`custom-${timer.id}`, timer.minutes * 60);
+          setActiveTimerMode(`custom-${timer.id}`);
+        });
+        
+        timerModesContainer.insertBefore(customBtn, addCustomBtn);
+      });
+    }
+
+    // Settings functions
+    function setActiveSettingsTab(tabId) {
+      settingsTabs.forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tab === tabId);
+      });
+      
+      settingsContents.forEach(content => {
+        content.style.display = content.id === `${tabId}-tab` ? 'block' : 'none';
+      });
+    }
+
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+    }
+
+    function updateActiveTheme() {
+      themeOptions.forEach(option => {
+        option.classList.toggle('active', option.dataset.theme === userPreferences.theme);
+      });
+    }
+
+    function updateActiveSoundOption() {
+      soundOptions.forEach(option => {
+        option.classList.toggle('active', option.dataset.sound === userPreferences.sound);
+      });
+    }
+
+    function updateActiveMusicOption() {
+      musicOptions.forEach(option => {
+        option.classList.toggle('active', option.dataset.music === userPreferences.music);
+      });
+    }
+
+    // Visual effects
+    function showEmojiReaction(emojiArray) {
+      const timerContainer = document.querySelector('.timer-container');
+      const rect = timerContainer.getBoundingClientRect();
+      
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const emoji = document.createElement('div');
+          emoji.className = 'emoji-reaction';
+          emoji.textContent = emojiArray[Math.floor(Math.random() * emojiArray.length)];
+          
+          // Position randomly around the timer
+          const randomX = Math.random() * (rect.width - 50) + 25;
+          const randomY = Math.random() * 100 + 150;
+          
+          emoji.style.left = `${randomX}px`;
+          emoji.style.top = `${randomY}px`;
+          
+          timerContainer.appendChild(emoji);
+          
+          // Remove after animation completes
+          setTimeout(() => {
+            emoji.remove();
+          }, 3000);
+        }, i * 300);
+      }
+    }
+
+    function triggerConfetti() {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+
+    function playSound(soundId) {
+      // In a real implementation, this would play the actual sound
+      console.log(`Playing sound: ${soundId}`);
+      notyf.success('Timer completed!');
+    }
+
+    function showRandomQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      dailyQuote.textContent = quotes[randomIndex];
+    }
+
+    // Chart and stats
+    function setupChart() {
+      const ctx = document.getElementById('productivity-chart').getContext('2d');
+      
+      const daysOfWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const todayIndex = new Date().getDay(); // 0 = Sunday, 1 = Monday, ...
+      const reorderedDays = [...daysOfWeek.slice(todayIndex - 1), ...daysOfWeek.slice(0, todayIndex - 1)];
+      
+      // Default data (would be replaced with real data from localStorage in a full implementation)
+      const data = [2, 4, 3, 5, 1, 0, 0];
+      
+      window.productivityChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: reorderedDays,
+          datasets: [{
+            label: 'Completed Pomodoros',
+            data: data,
+            backgroundColor: 'rgba(255, 99, 71, 0.5)',
+            borderColor: 'rgba(255, 99, 71, 1)',
+            borderWidth: 1,
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: {
+                display: false
+              },
+              ticks: {
+                stepSize: 1
+              }
+            },
+            x: {
+              grid: {
+                display: false
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+    }
+
+    function updateChart() {
+      // In a real implementation, this would update with actual data
+      const todayIndex = new Date().getDay() - 1;
+      if (todayIndex >= 0 && window.productivityChart) {
+        window.productivityChart.data.datasets[0].data[todayIndex] = timerState.pomodoroCount;
+        window.productivityChart.update();
+      }
+    }
+
+    function updateSessionCount() {
+      sessionCountEl.textContent = `${timerState.pomodoroCount} Sessions Today`;
+    }
+
+    // LocalStorage functions
+    function saveUserPreferences() {
+      const data = {
+        ...userPreferences,
+        pomodoroCount: timerState.pomodoroCount,
+        lastUpdated: new Date().toISOString()
+      };
+      
+      localStorage.setItem('pomodoroPreferences', JSON.stringify(data));
+    }
+
+    function loadUserPreferences() {
+      const savedData = localStorage.getItem('pomodoroPreferences');
+      
+      if (savedData) {
+        const data = JSON.parse(savedData);
+        
+        // Check if data is from today
+        const today = new Date().toISOString().split('T')[0];
+        const lastUpdated = new Date(data.lastUpdated).toISOString().split('T')[0];
+        
+        // Reset pomodoro count if it's a new day
+        if (today !== lastUpdated) {
+          timerState.pomodoroCount = 0;
+        } else {
+          timerState.pomodoroCount = data.pomodoroCount || 0;
+        }
+        
+        // Update user preferences
+        userPreferences = {
+          ...userPreferences,
+          name: data.name || 'User',
+          theme: data.theme || 'light',
+          sound: data.sound || 'bell',
+          music: data.music || 'lofi',
+          isMuted: data.isMuted || false,
+          musicEnabled: data.musicEnabled || false,
+          volume: data.volume || 50,
+          emojiMode: data.emojiMode || false,
+          customTimers: data.customTimers || []
+        };
+        
+        // Update UI based on loaded preferences
+        welcomeMessage.textContent = `Welcome, ${userPreferences.name}!`;
+        userNameInput.value = userPreferences.name;
+        setTheme(userPreferences.theme);
+        updateActiveTheme();
+        updateActiveSoundOption();
+        updateActiveMusicOption();
+        
+        // Update toggles
+        muteToggle.checked = userPreferences.isMuted;
+        musicToggle.checked = userPreferences.musicEnabled;
+        emojiToggle.checked = userPreferences.emojiMode;
+        volumeSlider.value = userPreferences.volume;
+      }
+    }
+
+    // Initialize the app
+    initApp();
+  </script>
+</body>
+</html>
