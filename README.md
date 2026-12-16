@@ -15,6 +15,14 @@ No account, no server — your tasks and stats stay in `localStorage`.
   and a last-7-days chart.
 - **Sound + notifications** — gentle chime and optional browser notifications when a session ends.
 - **Keyboard shortcuts** — `Space` start/pause, `R` reset, `S` skip.
+- **Distraction log** — one tap + reason (Phone / Thought / Person / Noise / Other),
+  with today's log and a focus score that reflects it.
+- **Ambient sound mixer** — rain, ocean and fan/brown-noise generated in the browser
+  (Web Audio, no audio files), each with its own volume. Mix your own soundscape.
+- **Break reminders** — stretch, water, breathing and eye-rest tips during breaks.
+- **Daily goal + streak** — set a sessions-per-day goal, watch the progress bar and streak.
+- **Session history** — recent sessions and a 7-day chart.
+- **Installable PWA** — add to home screen, works offline after first load.
 - **Dark-first design** with a light theme toggle, fully responsive and keyboard accessible.
 
 ## Screenshots
@@ -44,9 +52,7 @@ js/app.js       Timer engine, tasks, stats, settings
 
 ## Roadmap
 
-- [ ] Ambient focus sounds
 - [ ] Weekly / monthly reports with CSV export
-- [ ] PWA install + offline support
 - [ ] Sync across devices
 
 ## License
