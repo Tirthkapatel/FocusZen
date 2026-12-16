@@ -6,6 +6,8 @@
 <title>FocusZen — Pomodoro Timer</title>
 <meta name="description" content="FocusZen is a clean Pomodoro timer with task tracking, session stats and a distraction counter.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%2314b8a6' stroke-width='10'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2314b8a6'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c0f0e">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -51,6 +53,20 @@
     <button type="button" class="distraction-btn" id="distraction-btn">
       I got distracted <span id="distraction-count">0</span>
     </button>
+    <div class="reason-row" id="reason-row" hidden>
+      <span class="muted small">What pulled you away?</span>
+      <button type="button" class="chip" data-reason="Phone">Phone</button>
+      <button type="button" class="chip" data-reason="Thought">Thought</button>
+      <button type="button" class="chip" data-reason="Person">Person</button>
+      <button type="button" class="chip" data-reason="Noise">Noise</button>
+      <button type="button" class="chip" data-reason="Other">Other</button>
+    </div>
+    <div class="break-card" id="break-card" hidden>
+      <p class="break-title" id="break-title">Stretch break</p>
+      <p class="muted small" id="break-text">Stand up, roll your shoulders, look far away for 20 seconds.</p>
+      <button type="button" class="btn" id="break-done">Done</button>
+      <button type="button" class="btn btn-ghost" id="break-next">Another tip</button>
+    </div>
     <p class="hint">Space = start / pause &nbsp;·&nbsp; R = reset &nbsp;·&nbsp; S = skip</p>
   </section>
 
@@ -82,6 +98,23 @@
       </div>
       <div class="week" id="week-chart" aria-label="Last 7 days focused minutes"></div>
       <p class="muted small">Focus score drops with every distraction you log — honest tracking, better focus.</p>
+      <div class="goal-row"><span>Daily goal</span><span id="goal-text" class="muted"></span></div>
+      <div class="goal-bar"><div class="goal-fill" id="goal-fill"></div></div>
+      <h3 class="subhead">Recent sessions</h3>
+      <ul class="history-list" id="history-list"></ul>
+      <p class="muted small" id="history-empty">No sessions yet. Finish one focus session and it will show here.</p>
+      <h3 class="subhead">Distraction log</h3>
+      <ul class="history-list" id="distraction-list"></ul>
+      <p class="muted small" id="distraction-empty">Nothing logged today. Clean focus.</p>
+    </section>
+
+    <section class="card" aria-labelledby="ambient-heading">
+      <div class="card-head"><h2 id="ambient-heading">Ambient sounds</h2><span class="muted small">mix your own</span></div>
+      <div class="ambient-row"><span>Rain</span><input type="range" id="amb-rain" min="0" max="100" value="0" aria-label="Rain volume"></div>
+      <div class="ambient-row"><span>Ocean</span><input type="range" id="amb-ocean" min="0" max="100" value="0" aria-label="Ocean volume"></div>
+      <div class="ambient-row"><span>Fan / brown noise</span><input type="range" id="amb-fan" min="0" max="100" value="0" aria-label="Fan volume"></div>
+      <p class="muted small">Sounds are generated in your browser — no downloads, works offline after install.</p>
+      <button type="button" class="btn" id="install-btn" hidden>Install FocusZen app</button>
     </section>
 
     <section class="card" aria-labelledby="settings-heading">
@@ -91,6 +124,7 @@
         <label>Short break<input type="number" id="set-short" min="1" max="60" value="5"></label>
         <label>Long break<input type="number" id="set-long" min="1" max="90" value="15"></label>
         <label>Sessions / cycle<input type="number" id="set-cycle" min="2" max="8" value="4"></label>
+        <label>Daily goal (sessions)<input type="number" id="set-goal" min="1" max="20" value="6"></label>
       </div>
       <label class="switch-row"><span>Sound alert</span><input type="checkbox" id="set-sound" checked></label>
       <label class="switch-row"><span>Auto-start breaks</span><input type="checkbox" id="set-auto-break"></label>
