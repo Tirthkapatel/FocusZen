@@ -8,9 +8,10 @@ const CIRCUMFERENCE = 2 * Math.PI * 108;
 
 const defaultState = () => ({
   theme: "dark",
-  settings: { focus: 25, short: 5, long: 15, cycle: 4, sound: true, autoBreak: false, notify: false },
+  settings: { focus: 25, short: 5, long: 15, cycle: 4, goal: 6, sound: true, autoBreak: false, notify: false },
   tasks: [], currentTaskId: null,
   sessions: [], // {date:"YYYY-MM-DD", minutes, distractions}
+  distractionLog: [], // {date, time, reason}
 });
 
 function loadState() {
@@ -62,6 +63,7 @@ function renderTimer() {
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", String(active));
   });
+  $("break-card").hidden = timer.mode === "focus";
   const task = state.tasks.find((t) => t.id === state.currentTaskId);
   els.currentTask.textContent = task ? `Focusing on: ${task.name}` : "No task selected — add one on the right.";
 }
@@ -121,7 +123,8 @@ function completeSession() {
   stopTicking(); beep();
   if (timer.mode === "focus") {
     state.sessions.push({ date: todayKey(), minutes: state.settings.focus, distractions: timer.distractions });
-    const task = state.tasks.find((t) => t.id === state.currentTaskId);
+    $("break-card").hidden = timer.mode === "focus";
+  const task = state.tasks.find((t) => t.id === state.currentTaskId);
     if (task) task.pomodoros = (task.pomodoros || 0) + 1;
     timer.cycleDone += 1;
     save(); renderStats(); renderTasks();
@@ -198,6 +201,27 @@ function renderStats() {
   while (days.has(todayKey(cursor))) { streak += 1; cursor.setDate(cursor.getDate() - 1); }
   $("streak-pill").textContent = `${streak} day streak`;
 
+  const goal = state.settings.goal || 6;
+  $("goal-text").textContent = `${today.length} / ${goal} sessions`;
+  $("goal-fill").style.width = `${Math.min(100, (today.length / goal) * 100)}%`;
+
+  const history = $("history-list"); history.innerHTML = "";
+  const recent = [...state.sessions].slice(-5).reverse();
+  $("history-empty").hidden = recent.length > 0;
+  for (const s of recent) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${s.date}</span><span>${s.minutes}m focus · ${s.distractions || 0} distractions</span>`;
+    history.appendChild(li);
+  }
+  const dlog = $("distraction-list"); dlog.innerHTML = "";
+  const todayLog = (state.distractionLog || []).filter((d) => d.date === todayKey()).slice(-5).reverse();
+  $("distraction-empty").hidden = todayLog.length > 0;
+  for (const d of todayLog) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${d.reason}</span><span class="muted">${d.time}</span>`;
+    dlog.appendChild(li);
+  }
+
   const chart = $("week-chart"); chart.innerHTML = "";
   const last7 = [...Array(7)].map((_, i) => {
     const d = new Date(); d.setDate(d.getDate() - (6 - i));
@@ -217,7 +241,7 @@ function renderStats() {
 
 /* ---------- Settings ---------- */
 function bindSettings() {
-  const map = [["set-focus", "focus"], ["set-short", "short"], ["set-long", "long"], ["set-cycle", "cycle"]];
+  const map = [["set-focus", "focus"], ["set-short", "short"], ["set-long", "long"], ["set-cycle", "cycle"], ["set-goal", "goal"]];
   for (const [id, key] of map) {
     const input = $(id); input.value = state.settings[key];
     input.addEventListener("change", () => {
@@ -256,8 +280,95 @@ function completeSessionSkip() {
 }
 $("distraction-btn").addEventListener("click", () => {
   if (timer.mode !== "focus") { toast("Distractions count during focus sessions."); return; }
-  timer.distractions += 1; renderTimer();
+  $("reason-row").hidden = false;
 });
+document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => {
+  timer.distractions += 1;
+  state.distractionLog = state.distractionLog || [];
+  state.distractionLog.push({
+    date: todayKey(),
+    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    reason: chip.dataset.reason,
+  });
+  $("reason-row").hidden = true;
+  save(); renderTimer(); renderStats();
+  toast(`Logged: ${chip.dataset.reason}. Back to focus.`);
+}));
+
+/* ---------- Break reminders ---------- */
+const BREAK_TIPS = [
+  ["Stretch break", "Stand up, roll your shoulders, look far away for 20 seconds."],
+  ["Drink water", "One full glass of water. Your brain works better hydrated."],
+  ["Breathe", "Slow breath in for 4 counts, out for 6. Repeat 4 times."],
+  ["Move", "Walk around the room once. Shake out your hands and neck."],
+  ["Rest your eyes", "Close your eyes for 30 seconds. No phone this break."],
+];
+let breakTipIndex = Math.floor(Math.random() * BREAK_TIPS.length);
+function showBreakTip() {
+  const [title, text] = BREAK_TIPS[breakTipIndex % BREAK_TIPS.length];
+  $("break-title").textContent = title;
+  $("break-text").textContent = text;
+}
+$("break-next").addEventListener("click", () => { breakTipIndex += 1; showBreakTip(); });
+$("break-done").addEventListener("click", () => { toast("Nice. Break used well."); breakTipIndex += 1; showBreakTip(); });
+showBreakTip();
+
+/* ---------- Ambient sound mixer (generated, no audio files) ---------- */
+const ambient = { ctx: null, nodes: {} };
+function noiseBuffer(ctx, brown = false) {
+  const buffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < data.length; i++) {
+    const white = Math.random() * 2 - 1;
+    if (brown) { last = (last + 0.02 * white) / 1.02; data[i] = last * 3.5; }
+    else data[i] = white;
+  }
+  return buffer;
+}
+function ensureAmbient(kind) {
+  if (!ambient.ctx) ambient.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ambient.ctx.state === "suspended") ambient.ctx.resume();
+  if (ambient.nodes[kind]) return ambient.nodes[kind];
+  const ctx = ambient.ctx;
+  const source = ctx.createBufferSource();
+  source.buffer = noiseBuffer(ctx, kind === "fan");
+  source.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = kind === "rain" ? "highpass" : "lowpass";
+  filter.frequency.value = kind === "rain" ? 900 : kind === "ocean" ? 500 : 400;
+  const gain = ctx.createGain(); gain.gain.value = 0;
+  source.connect(filter).connect(gain).connect(ctx.destination);
+  if (kind === "ocean") { // slow swell, like waves
+    const lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
+    lfo.frequency.value = 0.08; lfoGain.gain.value = 220;
+    lfo.connect(lfoGain).connect(filter.frequency); lfo.start();
+  }
+  source.start();
+  ambient.nodes[kind] = gain;
+  return gain;
+}
+for (const kind of ["rain", "ocean", "fan"]) {
+  $(`amb-${kind}`).addEventListener("input", (e) => {
+    const gain = ensureAmbient(kind);
+    gain.gain.setTargetAtTime((Number(e.target.value) / 100) * 0.35, ambient.ctx.currentTime, 0.1);
+  });
+}
+
+/* ---------- PWA install ---------- */
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault(); installPrompt = e; $("install-btn").hidden = false;
+});
+$("install-btn").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null; $("install-btn").hidden = true;
+});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 $("theme-toggle").addEventListener("click", () => {
   state.theme = state.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = state.theme;
